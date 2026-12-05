@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消息 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a class="active" href="chat.html">消息<span class="nav-badge">2</span></a>
+      <a href="me.html">我的</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-ink" href="publish.html">＋ 发布</a>
+      <a class="avatar-chip" href="me.html" title="我的账号">林</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="index.html">逛市场</a><span>/</span><span>消息</span></div>
+
+  <div class="chat-layout">
+    <aside class="threads">
+      <div class="threads-head">
+        <b>消息</b>
+        <span class="tag tag-red" id="unread-tag">0 条未读</span>
+      </div>
+      <div class="thread-list" id="thread-list"></div>
+    </aside>
+
+    <section class="chat-main">
+      <div class="chat-head">
+        <span class="mini-avatar" id="ch-avatar">?</span>
+        <div>
+          <b id="ch-name">选择一个会话</b>
+          <div class="muted" id="ch-meta"></div>
+        </div>
+        <a class="btn btn-sm btn-plain" id="ch-item" href="index.html">查看商品 →</a>
+      </div>
+
+      <div class="chat-product">
+        <div class="tiny-poster bg-sage" id="cp-poster">物</div>
+        <div style="flex:1;min-width:0;">
+          <b id="cp-title">—</b>
+          <span class="muted small" id="cp-meta"></span>
+        </div>
+        <span class="price" id="cp-price"><small>¥</small>0</span>
+        <a class="btn btn-sm btn-accent" id="cp-buy" href="index.html">去下单</a>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="chat-input">
+        <div class="quick-replies">
+          <button data-reply="内页有笔记吗？">内页有笔记吗？</button>
+          <button data-reply="能提前看一下书吗？">能提前看一下书吗？</button>
+          <button data-reply="周六下午三点可以。">周六下午三点可以。</button>
+          <span style="font-size:11px;color:var(--muted);align-self:center;margin-left:auto;">站外支付引导会被系统拦截</span>
+        </div>
+        <div class="row">
+          <input class="input" id="chat-input" type="text" placeholder="输入消息，按 Enter 发送…" aria-label="输入消息">
+          <button class="btn btn-ink" id="chat-send" type="button">发送</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top:0;">
+  <div class="container footer-inner">
+    <div class="footer-brand">Cycling<span>校园二手 · 让闲置继续骑下去</span></div>
+    <div class="footer-links">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="auth.html">登录 / 注册</a>
+      <a href="me.html">我的</a>
+    </div>
+    <div class="footer-note">当前支付为模拟支付（演示环境），不产生真实扣款；站外支付引导会被系统拦截。</div>
+  </div>
+</footer>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/chat.js"></script>
+</body>
+</html>

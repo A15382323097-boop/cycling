@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商品详情 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a class="active" href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="chat.html">消息<span class="nav-badge">2</span></a>
+      <a href="me.html">我的</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-ink" href="publish.html">＋ 发布</a>
+      <a class="avatar-chip" href="me.html" title="我的账号">林</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb">
+    <a href="index.html">逛市场</a><span>/</span><a href="index.html" id="bc-cat">分类</a><span>/</span><span id="bc-title">商品</span>
+  </div>
+
+  <div class="detail-grid">
+    <div>
+      <div class="gallery-main" id="gallery-main"></div>
+      <div class="gallery-thumbs" id="gallery-thumbs"></div>
+    </div>
+
+    <aside class="buy-panel">
+      <div id="buy-tags" style="display:flex;gap:7px;flex-wrap:wrap;"></div>
+      <h1 class="buy-title" id="buy-title">商品加载中…</h1>
+      <div class="muted small" id="buy-subtitle"></div>
+
+      <div class="buy-price">
+        <span class="price" id="buy-price"><small>¥</small>0</span>
+        <span class="price-old" id="buy-old"></span>
+        <span class="tag tag-red">标价成交</span>
+      </div>
+
+      <div class="buy-sub" id="buy-sub"></div>
+
+      <div class="seller-box" id="seller-box"></div>
+
+      <div class="buy-actions">
+        <a class="btn btn-accent btn-block" id="buy-now" href="#">立即购买</a>
+        <div class="row">
+          <button class="btn btn-plain" id="chat-btn" type="button">聊一聊</button>
+        </div>
+      </div>
+      <div class="secure-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        站内担保交易流程 · 支持售后协商与平台仲裁
+      </div>
+
+      <table class="spec-table" id="spec-table"></table>
+    </aside>
+  </div>
+
+  <div class="desc-block">
+    <h3>卖家描述</h3>
+    <p id="desc-text"></p>
+    <div class="preview-tip" style="max-width:640px;margin-top:18px;">
+      交易提示：平台不支持议价，商品按标价成交。请使用站内聊天沟通交付细节，不要脱离订单转账；站外交易不在平台售后保障范围内。
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">More from campus</div>
+        <h2>你可能也想要</h2>
+      </div>
+      <a class="btn btn-plain btn-sm" href="index.html">回到市场 →</a>
+    </div>
+    <div class="product-grid" id="related-grid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">Cycling<span>校园二手 · 让闲置继续骑下去</span></div>
+    <div class="footer-links">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="auth.html">登录 / 注册</a>
+      <a href="me.html">我的</a>
+    </div>
+    <div class="footer-note">当前支付为模拟支付（演示环境），不产生真实扣款；商品、订单与聊天均为真实数据。</div>
+  </div>
+</footer>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/item.js"></script>
+</body>
+</html>

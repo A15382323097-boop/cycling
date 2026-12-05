@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="chat.html">消息<span class="nav-badge">2</span></a>
+      <a class="active" href="me.html">我的</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-ink" href="publish.html">＋ 发布</a>
+      <a class="avatar-chip" href="me.html" title="我的账号">林</a>
+    </div>
+  </div>
+</header>
+
+<section class="profile-band">
+  <svg class="wheel-bg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="1"/>
+    <circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width="1"/>
+    <circle cx="50" cy="50" r="6" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M50 2v96M2 50h96M16 16l68 68M84 16L16 84" stroke="currentColor" stroke-width=".8"/>
+  </svg>
+  <div class="container profile-inner">
+    <div class="profile-avatar" id="me-avatar">我</div>
+    <div>
+      <div class="profile-name"><span id="me-name">加载中…</span> <span class="tag" id="me-role">—</span></div>
+      <div class="profile-sub" id="me-sub"></div>
+    </div>
+    <div class="profile-stats">
+      <div class="ps"><b id="me-count-items">0</b><span>在售</span></div>
+      <div class="ps"><b id="me-count-sold">0</b><span>已卖出</span></div>
+      <div class="ps"><b id="me-credit">0</b><span>信用分</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab on" data-tab="items" type="button">我的商品</button>
+    <button class="tab" data-tab="orders" type="button">我的订单</button>
+    <button class="tab" data-tab="cases" type="button">我的售后</button>
+    <button class="tab" data-tab="account" type="button">账号资料</button>
+  </div>
+
+  <div class="tab-panel on" id="panel-items">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap;">
+      <p class="muted small" id="items-summary">加载中…</p>
+      <a class="btn btn-sm btn-accent" href="publish.html">＋ 发布新商品</a>
+    </div>
+    <div id="items-list"></div>
+  </div>
+
+  <div class="tab-panel" id="panel-orders">
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+      <button class="chip on" data-role="buyer" type="button">我买的</button>
+      <button class="chip" data-role="seller" type="button">我卖的</button>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+
+  <div class="tab-panel" id="panel-cases">
+    <div id="cases-list"></div>
+  </div>
+
+  <div class="tab-panel" id="panel-account">
+    <div class="panel" style="max-width:680px;">
+      <div class="panel-head"><b>账号资料</b><span class="tag tag-moss" id="acc-email">—</span></div>
+      <div class="panel-body">
+        <div class="field">
+          <label for="acc-nickname">昵称</label>
+          <input class="input" id="acc-nickname" type="text" maxlength="20">
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="acc-phone">手机号</label>
+          <input class="input" id="acc-phone" type="tel" placeholder="选填">
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="acc-campus">常用校区</label>
+          <input class="input" id="acc-campus" type="text" placeholder="选填">
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-accent" id="acc-save" type="button">保存资料</button>
+          <button class="btn btn-sm btn-plain" id="acc-logout" type="button">退出登录</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-tip" style="max-width:680px;">昵称与校区会展示在商品页；手机号仅用于账号找回，不会公开。</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">Cycling<span>校园二手 · 让闲置继续骑下去</span></div>
+    <div class="footer-links">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="auth.html">登录 / 注册</a>
+      <a href="me.html">我的</a>
+    </div>
+    <div class="footer-note">当前支付为模拟支付（演示环境），不产生真实扣款；账号、订单与统计均为真实数据。</div>
+  </div>
+</footer>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/me.js"></script>
+</body>
+</html>

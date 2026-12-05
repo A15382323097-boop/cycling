@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cycling 校园二手交易平台 · 产品需求文档</title>
+<style>
+  :root{
+    --ink:#1b2230;
+    --ink-2:#3d4759;
+    --muted:#6b7484;
+    --line:#e3e5df;
+    --bg:#f6f6f2;
+    --card:#ffffff;
+    --accent:#0e8f7d;
+    --accent-soft:#e6f4f1;
+    --warn:#b46b12;
+    --warn-soft:#fdf4e5;
+    --danger:#b03a3a;
+    --danger-soft:#fbecec;
+    --side:#ffffff;
+    --radius:10px;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.78;
+    font-size:15px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .layout{display:flex;align-items:flex-start;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    position:sticky;top:0;
+    width:252px;flex:0 0 252px;
+    height:100vh;overflow-y:auto;
+    background:var(--side);
+    border-right:1px solid var(--line);
+    padding:28px 18px 40px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;border-bottom:1px solid var(--line);margin-bottom:16px;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:50%;
+    border:2.5px solid var(--accent);position:relative;flex:0 0 34px;
+  }
+  .brand-mark::before,.brand-mark::after{
+    content:"";position:absolute;width:22px;height:2px;background:var(--accent);top:14px;
+  }
+  .brand-mark::before{left:-4px;transform:rotate(-22deg);}
+  .brand-mark::after{right:-4px;transform:rotate(22deg);}
+  .brand-name{font-weight:700;font-size:16px;letter-spacing:.3px;}
+  .brand-sub{font-size:11px;color:var(--muted);letter-spacing:.5px;}
+  .nav-label{font-size:11px;letter-spacing:1.6px;color:#9aa1ad;padding:14px 8px 6px;font-weight:600;}
+  .sidebar nav a{
+    display:block;padding:7px 10px;margin:1px 0;
+    color:var(--ink-2);text-decoration:none;font-size:13.5px;
+    border-radius:7px;border-left:2px solid transparent;
+  }
+  .sidebar nav a:hover{background:#f3f5f1;color:var(--ink);}
+  .sidebar nav a.active{background:var(--accent-soft);color:#0a6d5f;font-weight:600;border-left-color:var(--accent);}
+  .sidebar .doc-meta{font-size:11.5px;color:var(--muted);padding:18px 8px 0;line-height:1.7;border-top:1px solid var(--line);margin-top:16px;}
+
+  /* ---------- Main ---------- */
+  .main{flex:1;min-width:0;padding:0 clamp(20px,4vw,64px) 100px;}
+  .doc{max-width:980px;margin:0 auto;}
+
+  /* Cover */
+  .cover{padding:64px 0 40px;border-bottom:1px solid var(--line);margin-bottom:44px;}
+  .eyebrow{font-size:12px;letter-spacing:2.4px;color:var(--accent);font-weight:700;text-transform:uppercase;}
+  .cover h1{font-size:clamp(30px,4vw,42px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.5px;font-weight:750;}
+  .cover .lede{font-size:16px;color:var(--ink-2);max-width:720px;margin:0 0 26px;}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .meta-cell{background:var(--card);padding:13px 16px;}
+  .meta-cell .k{font-size:11px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;}
+  .meta-cell .v{font-size:13.5px;font-weight:600;margin-top:2px;}
+
+  /* Sections */
+  section{padding-top:8px;margin-bottom:52px;scroll-margin-top:24px;}
+  h2{font-size:23px;letter-spacing:-.2px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px;}
+  h2 .num{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:600;letter-spacing:1px;}
+  h3{font-size:16.5px;margin:30px 0 10px;padding-left:11px;border-left:3px solid var(--accent);line-height:1.4;}
+  h4{font-size:14.5px;margin:20px 0 6px;color:var(--ink);}
+  p{margin:8px 0 12px;}
+  ul,ol{margin:8px 0 14px;padding-left:22px;}
+  li{margin:4px 0;}
+  strong{font-weight:650;}
+  a{color:var(--accent);}
+  code{font-family:var(--mono);font-size:.88em;background:#eef0ec;padding:1px 5px;border-radius:4px;color:#2a4a44;}
+
+  /* Callouts */
+  .callout{border-radius:var(--radius);padding:14px 18px;margin:16px 0;font-size:14px;border:1px solid transparent;}
+  .callout .co-title{font-weight:700;font-size:12.5px;letter-spacing:.6px;margin-bottom:4px;display:block;}
+  .callout.note{background:var(--warn-soft);border-color:#f0d9b3;color:#6e4710;}
+  .callout.note .co-title{color:var(--warn);}
+  .callout.rule{background:var(--accent-soft);border-color:#bfe3dc;color:#155e53;}
+  .callout.rule .co-title{color:var(--accent);}
+  .callout.danger{background:var(--danger-soft);border-color:#ecc7c7;color:#7d2a2a;}
+  .callout.danger .co-title{color:var(--danger);}
+
+  /* Tables */
+  .table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.65;}
+  th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  th{background:#f2f4f0;font-weight:650;font-size:12.5px;letter-spacing:.3px;color:var(--ink-2);white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  td code{white-space:nowrap;}
+
+  /* Chips */
+  .chip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:20px;line-height:1.7;white-space:nowrap;}
+  .p0{background:#1b2230;color:#fff;}
+  .p1{background:#e7e9e4;color:#4d5768;}
+  .req{background:var(--accent-soft);color:#0a6d5f;font-family:var(--mono);font-size:11.5px;}
+  .st{background:#eef0ec;color:#455060;font-family:var(--mono);font-size:11.5px;}
+
+  /* Flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;}
+  .flow .node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .flow .node.hl{border-color:var(--accent);background:var(--accent-soft);color:#0a6d5f;}
+  .flow .arrow{color:#a7aeba;font-size:15px;}
+
+  /* Two-column layout */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;}
+  .panel h4{margin-top:0;}
+
+  /* Demo */
+  .demo{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:20px 0;overflow:hidden;box-shadow:0 2px 10px rgba(20,30,25,.04);}
+  .demo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:#f2f4f0;border-bottom:1px solid var(--line);}
+  .demo-head .t{font-size:13px;font-weight:700;letter-spacing:.3px;}
+  .demo-head .t span{font-family:var(--mono);color:var(--accent);margin-right:6px;}
+  .demo-tabs{display:flex;gap:4px;}
+  .demo-tab{border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12px;padding:4px 11px;border-radius:7px;cursor:pointer;font-family:inherit;}
+  .demo-tab.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .demo-body{padding:20px 22px;}
+  .demo-view{display:none;}
+  .demo-view.on{display:block;}
+  .demo-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0;}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.15s;}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn.primary:hover{background:#0a7a6a;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .demo-log{background:#f7f8f5;border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-size:13px;min-height:44px;margin-top:12px;color:var(--ink-2);}
+  .demo-log b{color:var(--ink);}
+  .steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;}
+  .steps .s{font-size:12px;padding:5px 11px;border-radius:20px;background:#eef0ec;color:#8a919d;border:1px solid transparent;}
+  .steps .s.done{background:var(--accent-soft);color:#0a6d5f;border-color:#bfe3dc;}
+  .steps .s.cur{background:var(--ink);color:#fff;}
+  .demo-note{font-size:12px;color:var(--muted);margin-top:10px;}
+
+  /* Misc */
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0;}
+  .kpi .c{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;}
+  .kpi .c .n{font-size:20px;font-weight:750;color:var(--accent);line-height:1.2;}
+  .kpi .c .l{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .status-map{font-family:var(--mono);font-size:12.5px;background:#101826;color:#d6e2dd;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:2;}
+  .status-map .s1{color:#7fd8c8;}
+  .status-map .s2{color:#f0c47a;}
+  .status-map .s3{color:#f09a9a;}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0;}
+  .muted{color:var(--muted);font-size:13px;}
+  .tbd{background:#fff3d6;color:#8a5a00;padding:0 5px;border-radius:4px;font-family:var(--mono);font-size:.85em;font-weight:600;white-space:nowrap;}
+
+  /* Responsive */
+  @media (max-width:940px){
+    .sidebar{display:none;}
+    .main{padding:0 20px 80px;}
+    .cover{padding:40px 0 30px;}
+    .cols{grid-template-columns:1fr;}
+  }
+  @media print{
+    .sidebar{display:none;}
+    body{background:#fff;font-size:11.5pt;}
+    .main{padding:0;}
+    .demo{display:none;}
+    section{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <div class="brand-name">Cycling</div>
+        <div class="brand-sub">CAMPUS MARKETPLACE</div>
+      </div>
+    </div>
+    <div class="nav-label">文档导航</div>
+    <nav id="nav">
+      <a href="#overview">1. 背景与目标</a>
+      <a href="#scope">2. 范围</a>
+      <a href="#model">3. 产品模型</a>
+      <a href="#fr">4. 功能需求</a>
+      <a href="#rules">5. 共享规则</a>
+      <a href="#exceptions">6. 异常与边界</a>
+      <a href="#open">7. 待确认问题</a>
+    </nav>
+    <div class="doc-meta">
+      版本 v1.0<br>
+      状态：待评审<br>
+      更新：2026-12-04
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="doc">
+
+      <!-- ============ COVER ============ -->
+      <header class="cover">
+        <div class="eyebrow">Product Requirements Document</div>
+        <h1>Cycling 校园二手交易平台</h1>
+        <p class="lede">面向大学生的可信二手交易网站。毕业生把闲置书籍与生活用品交给有需要的新生，平台提供商品上架、担保交易、售前沟通与售后仲裁的完整闭环。</p>
+        <div class="meta-grid">
+          <div class="meta-cell"><div class="k">产品形态</div><div class="v">Web 网站</div></div>
+          <div class="meta-cell"><div class="k">目标用户</div><div class="v">在校大学生</div></div>
+          <div class="meta-cell"><div class="k">交易模式</div><div class="v">平台担保交易</div></div>
+          <div class="meta-cell"><div class="k">准入机制</div><div class="v">学生认证后交易</div></div>
+        </div>
+      </header>
+
+      <!-- ============ 1. BACKGROUND ============ -->
+      <section id="overview">
+        <h2><span class="num">01</span>背景与目标</h2>
+
+        <h3>1.1 问题与机会</h3>
+        <p>每年毕业季，大量教材、考研资料、台灯、小家电、自行车、收纳箱等物品在宿舍被丢弃或低价处理；与此同时，新生入学时需要采购同类物品，却缺少一个只面向同校学生、可信度高、能当面交易的渠道。现有综合二手平台存在三个明显摩擦：</p>
+        <ul>
+          <li><strong>信任成本高</strong>：买卖双方身份不明，买家担心货不对板，卖家担心遇到恶意买家。</li>
+          <li><strong>沟通链路断裂</strong>：约时间、约地点、确认成色散落在多个聊天工具里，缺少与订单绑定的记录。</li>
+          <li><strong>售后无兜底</strong>：出现问题只能自行协商，缺少平台介入和退款保障。</li>
+        </ul>
+
+        <h3>1.2 产品定位</h3>
+        <p>Cycling 是一个<strong>以校园为边界、以学生身份为信任基础</strong>的二手交易网站。它把"逛—聊—下单—交付—售后"收敛在同一条链路内，并通过平台担保交易解决资金安全问题。商品统一按标价成交，平台不提供议价功能。</p>
+        <div class="flow">
+          <span class="node">学生认证</span><span class="arrow">→</span>
+          <span class="node">上架 / 浏览</span><span class="arrow">→</span>
+          <span class="node">售前咨询</span><span class="arrow">→</span>
+          <span class="node hl">担保支付</span><span class="arrow">→</span>
+          <span class="node">当面 / 快递交付</span><span class="arrow">→</span>
+          <span class="node">确认收货</span><span class="arrow">→</span>
+          <span class="node">售后保障</span>
+        </div>
+
+        <h3>1.3 目标</h3>
+        <p>以可观察的行为描述目标，不设未经验证的量化指标：</p>
+        <ul>
+          <li>新生能在站内完成"搜索目标商品 → 与卖家确认成色与交付方式 → 按标价支付 → 收到商品"的完整流程，无需跳出平台沟通。</li>
+          <li>毕业生能在 3 分钟内完成一件商品的发布，并能清晰看到商品从在售到成交的状态变化。</li>
+          <li>交易出现争议时，买家有明确的售后入口，卖家有明确的响应时限，平台有可执行的裁决依据。</li>
+          <li>所有交易资金在确认收货前由平台托管，买家不会在未收到商品前失去资金控制权。</li>
+        </ul>
+
+        <div class="callout note">
+          <span class="co-title">关于目标值</span>
+          本文档不虚构转化率、客单价、GMV 等业务指标。涉及具体数值的规则（佣金、结算周期、超时时长）以 <span class="tbd">[TBD]</span> 标注，待业务方确认后回填。
+        </div>
+      </section>
+
+      <!-- ============ 2. SCOPE ============ -->
+      <section id="scope">
+        <h2><span class="num">02</span>范围</h2>
+
+        <h3>2.1 最小完整旅程（P0）</h3>
+        <p>P0 的范围由一条完整交易链路定义，缺少任一环节，用户都无法安全地完成一次二手交易：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>环节</th><th>进入条件</th><th>用户动作</th><th>完成证据</th></tr></thead>
+            <tbody>
+              <tr><td>注册与认证</td><td>拥有可用的校园邮箱或学籍材料</td><td>注册账号，提交学生认证</td><td>账号状态显示"已认证"，可上架与下单</td></tr>
+              <tr><td>发布商品</td><td>已完成认证</td><td>填写标题、分类、成色、价格、图片，选择交付方式</td><td>商品出现在"我的商品"中，状态为<code>在售</code></td></tr>
+              <tr><td>发现商品</td><td>游客或已登录用户</td><td>按分类浏览、关键词搜索、筛选校区与成色</td><td>进入商品详情页，看到卖家信用与交付方式</td></tr>
+              <tr><td>售前咨询</td><td>对某件在售商品有购买意向</td><td>发起会话，询问成色、瑕疵、配件与交付时间</td><td>会话与商品绑定，历史消息可追溯</td></tr>
+              <tr><td>下单支付</td><td>买家确认商品信息与标价</td><td>确认订单信息，完成担保支付</td><td>订单状态为<code>待交付</code>，货款进入平台托管</td></tr>
+              <tr><td>交付</td><td>订单已支付</td><td>面交确认或填写快递单号</td><td>买家端出现"确认收货"入口，订单为<code>待收货</code></td></tr>
+              <tr><td>确认收货</td><td>买家已收到商品</td><td>确认收货（或超时自动确认）</td><td>订单<code>已完成</code>，货款结算给卖家，双方可评价</td></tr>
+              <tr><td>售后</td><td>订单已完成或在收货期内</td><td>发起售后，先协商，必要时申请平台介入</td><td>售后单有明确结论：退款、部分退款或驳回</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">恢复路径：任一环节失败（认证驳回、支付失败、卖家超时未交付、商品与描述不符）都必须能回到可继续操作的状态，或安全退出并退回资金。具体规则见第 5、6 章。</p>
+
+        <h3>2.2 P0 / P1 边界</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>优先级</th><th>能力</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip p0">P0</span></td><td>学生认证</td><td>交易准入前提，未认证不可上架、下单</td></tr>
+              <tr><td><span class="chip p0">P0</span></td><td>商品上架与管理</td><td>发布、编辑、下架、库存与状态管理</td></tr>
+              <tr><td><span class="chip p0">P0</span></td><td>浏览、搜索与筛选</td><td>分类、关键词、校区、价格区间</td></tr>
+              <tr><td><span class="chip p0">P0</span></td><td>站内咨询会话</td><td>商品绑定会话、消息留存、站外交易拦截</td></tr>
+              <tr><td><span class="chip p0">P0</span></td><td>订单与担保支付</td><td>下单、托管、退款、结算</td></tr>
+              <tr><td><span class="chip p0">P0</span></td><td>交付与确认收货</td><td>面交确认、快递单号、超时自动确认</td></tr>
+              <tr><td><span class="chip p0">P0</span></td><td>售后与平台仲裁</td><td>协商优先，超时可申请介入</td></tr>
+              <tr><td><span class="chip p0">P0</span></td><td>评价与信用</td><td>完成后互评，展示信用与历史</td></tr>
+              <tr><td><span class="chip p1">P1</span></td><td>求购发布</td><td>买家发布需求，卖家主动联系</td></tr>
+              <tr><td><span class="chip p1">P1</span></td><td>收藏与关注</td><td>收藏商品、关注卖家上新</td></tr>
+              <tr><td><span class="chip p1">P1</span></td><td>举报与风控</td><td>违规商品举报、站外引流识别</td></tr>
+              <tr><td><span class="chip p1">P1</span></td><td>多校区与自提点</td><td>跨校区筛选、校园自提点</td></tr>
+              <tr><td><span class="chip p1">P1</span></td><td>消息触达</td><td>短信 / 公众号模板消息</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.3 明确不做</h3>
+        <ul>
+          <li>不做议价、砍价、拍卖与竞价，商品统一按标价成交。</li>
+          <li>不做面向校外的同城配送网络，物流仅支持卖家自发快递或当面交付。</li>
+          <li>不做消费信贷、分期付款。</li>
+          <li>不做直播带货、内容社区。</li>
+        </ul>
+        <p class="muted">列出以上边界，是为了避免评审阶段对"要不要顺便做一个"产生分歧，不代表这些方向永远不探索。</p>
+      </section>
+
+      <!-- ============ 3. MODEL ============ -->
+      <section id="model">
+        <h2><span class="num">03</span>产品模型</h2>
+
+        <h3>3.1 角色</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>角色</th><th>定义</th><th>关键诉求</th><th>主要权限</th></tr></thead>
+            <tbody>
+              <tr><td><strong>买家</strong></td><td>对商品有购买意向并下单的学生，多为新生</td><td>以合理价格买到成色真实的商品</td><td>浏览、会话、下单、支付、确认收货、申请售后、评价</td></tr>
+              <tr><td><strong>卖家</strong></td><td>发布商品的学生，多为毕业生或在校生</td><td>快速卖出闲置，安全收到货款</td><td>上架、编辑、下架、交付、响应售后、评价</td></tr>
+              <tr><td><strong>平台客服</strong></td><td>处理认证复核、举报与售后仲裁的运营人员</td><td>依据证据给出可执行结论</td><td>查看订单与聊天记录、裁决售后、冻结账号</td></tr>
+              <tr><td><strong>平台财务</strong></td><td>负责托管资金结算与退款执行</td><td>资金流向可核对</td><td>结算、退款、对账（不介入纠纷判定）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>同一账号可以既是买家也是卖家，系统按其在具体订单中的角色区分权限。未完成认证的账号只具备浏览与会话权限，不具备上架与下单权限。</p>
+
+        <h3>3.2 核心对象</h3>
+        <div class="cols">
+          <div class="panel">
+            <h4>商品 Item</h4>
+            <p class="muted">一次上架形成的一条可售卖记录，是浏览与交易的最小单位。</p>
+            <ul>
+              <li>归属一个卖家、一个分类、一个校区</li>
+              <li>拥有库存数量，默认 1</li>
+              <li>记录成色、价格、交付方式、图片</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>订单 Order</h4>
+            <p class="muted">一次成交的契约，绑定买家、卖家与商品快照。</p>
+            <ul>
+              <li>保存下单时的商品信息快照</li>
+              <li>承载金额、托管、交付与售后状态</li>
+              <li>订单号全局唯一</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cols">
+          <div class="panel">
+            <h4>会话 Conversation</h4>
+            <p class="muted">买家与卖家围绕一件商品或一个订单的沟通记录。</p>
+            <ul>
+              <li>首次从商品页发起时创建</li>
+              <li>消息与商品卡片绑定，上下文可追溯</li>
+              <li>记录可作为售后证据</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>售后单 AfterSalesCase</h4>
+            <p class="muted">买家发起的一次售后诉求及其处理过程。</p>
+            <ul>
+              <li>关联一个订单，可含多个问题类型</li>
+              <li>先协商，后可升级为平台仲裁</li>
+              <li>结论直接驱动退款执行</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>3.3 状态机</h3>
+        <p>四类对象的状态变化必须在全站保持同一套定义，任何页面展示的状态名都取自下表。</p>
+
+        <h4>商品状态</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>状态</th><th>含义</th><th>允许的下一步</th></tr></thead>
+            <tbody>
+              <tr><td><span class="st">草稿</span></td><td>已保存未发布</td><td>发布 → 在售；删除</td></tr>
+              <tr><td><span class="st">在售</span></td><td>可被浏览、可下单</td><td>被下单锁定 → 已锁定；卖家下架 → 已下架；库存售罄 → 已售出</td></tr>
+              <tr><td><span class="st">已锁定</span></td><td>有未完成订单占用库存</td><td>订单完成 → 已售出；订单取消/关闭 → 回退在售</td></tr>
+              <tr><td><span class="st">已售出</span></td><td>库存为 0</td><td>卖家补货 → 在售</td></tr>
+              <tr><td><span class="st">已下架</span></td><td>卖家主动停售或违规下架</td><td>重新上架 → 在售</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>订单状态</h4>
+        <div class="status-map">
+          <span class="s1">待付款</span> ──支付成功──▶ <span class="s1">待交付</span> ──卖家交付──▶ <span class="s1">待收货</span> ──确认收货──▶ <span class="s1">已完成</span><br>
+          &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+          &nbsp;&nbsp;▼ 超时/取消&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼ 卖家超时&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼ 申请售后<br>
+          <span class="s3">已关闭</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s2">已退款</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s2">售后中</span> ──结案──▶ 已完成 / 已退款
+        </div>
+        <p class="muted">订单处于<code>售后中</code>时，货款继续冻结，不自动结算；售后结案后再进入结算或退款。</p>
+
+        <h4>售后单状态</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>状态</th><th>含义</th><th>出口</th></tr></thead>
+            <tbody>
+              <tr><td><span class="st">待卖家响应</span></td><td>买家已提交诉求，卖家未处理</td><td>卖家同意 → 已解决；卖家拒绝 → 协商中；超时 → 可申请平台介入</td></tr>
+              <tr><td><span class="st">协商中</span></td><td>双方在售后单内继续沟通</td><td>达成一致 → 已解决；买家申请介入 → 待仲裁</td></tr>
+              <tr><td><span class="st">待仲裁</span></td><td>平台客服受理，等待举证与判定</td><td>裁决 → 已裁决</td></tr>
+              <tr><td><span class="st">已解决</span></td><td>双方达成一致并执行</td><td>关闭</td></tr>
+              <tr><td><span class="st">已裁决</span></td><td>平台给出最终结论并执行退款</td><td>关闭，不可再次发起同一诉求</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ 4. FUNCTIONAL ============ -->
+      <section id="fr">
+        <h2><span class="num">04</span>功能需求</h2>
+        <p>本章是文档主体。每个模块按"目的 — 触发 — 处理规则 — 结果与状态 — 异常"组织，跨模块复用的规则统一收敛到第 5 章，模块内只引用不重复定义。</p>
+
+        <!-- FR-01 -->
+        <h3>4.1 注册与学生认证 <span class="chip req">FR-01</span> <span class="chip p0">P0</span></h3>
+        <h4>目的</h4>
+        <p>把交易范围限制在真实在校学生之间，让买卖双方在开聊之前就拥有一个可核验的共同身份基础。</p>
+
+        <h4>触发</h4>
+        <p>用户注册后可以浏览，但在首次上架、首次下单时被要求完成认证。</p>
+
+        <h4>处理规则</h4>
+        <ul>
+          <li>认证方式分两级：<strong>校园邮箱验证</strong>（向学校邮箱发送验证码，域名需在白名单内）与<strong>学籍材料人工复核</strong>（上传学生证或学信网在线验证报告）。优先引导邮箱验证。</li>
+          <li>一个校园邮箱或学号只能绑定一个账号；同一身份证件不得绑定多个账号。</li>
+          <li>邮箱验证通过后状态变为<code>已认证</code>，即时生效；人工复核提交后为<code>审核中</code>，审核结果在 <span class="tbd">[TBD] 24 小时</span> 内给出。</li>
+          <li>认证信息中的学校用于确定默认校区，用户可在同一学校内切换校区。</li>
+          <li>账号被举报并核实存在冒用他人身份时，认证状态回退为<code>未认证</code>并冻结交易权限。</li>
+        </ul>
+
+        <h4>字段</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>字段</th><th>要求</th><th>校验</th></tr></thead>
+            <tbody>
+              <tr><td>真实姓名</td><td>必填</td><td>2–20 字，与学籍材料一致</td></tr>
+              <tr><td>学校</td><td>必填</td><td>从学校列表选择；不在列表时走人工复核</td></tr>
+              <tr><td>学号</td><td>必填</td><td>格式随学校规则，<span class="tbd">[TBD]</span></td></tr>
+              <tr><td>校园邮箱</td><td>选填（走邮箱验证时必填）</td><td>域名在白名单内，验证码 10 分钟内有效</td></tr>
+              <tr><td>证明材料</td><td>走人工复核时必填</td><td>JPG/PNG，单张 ≤ 5MB，需能看清姓名与学校</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>结果与状态变化</h4>
+        <p>认证成功后，账号获得上架、下单、售后的全部交易权限，并在商品详情与会话中展示"已认证 · 学校"标识；认证失败时保留浏览与会话权限，展示具体驳回原因与重新提交入口。</p>
+
+        <h4>异常</h4>
+        <ul>
+          <li>邮箱收不到验证码：允许 60 秒后重发，连续 5 次失败后引导改用人工复核。</li>
+          <li>审核驳回：展示驳回项（如照片模糊、信息不一致），允许修改后重新提交，不限制修改次数。</li>
+          <li>毕业或转校：允许发起认证信息变更，变更期间交易权限暂停，已产生的订单不受影响。</li>
+        </ul>
+
+        <!-- FR-02 -->
+        <h3>4.2 商品上架与管理 <span class="chip req">FR-02</span> <span class="chip p0">P0</span></h3>
+        <h4>目的</h4>
+        <p>让毕业生用最少字段、最少步骤把闲置物品变成一条可被搜索到的在售商品。</p>
+
+        <h4>触发</h4>
+        <p>已认证卖家在"我要卖"入口或"我的商品"中点击发布。</p>
+
+        <h4>处理规则</h4>
+        <ul>
+          <li>发布前必须完成必填字段；可随时保存为<code>草稿</code>，草稿不对外可见。</li>
+          <li>商品发布后进入<code>在售</code>，无需人工审核即可展示；命中违规词或敏感类目的商品进入人工复核队列，复核期间不展示。</li>
+          <li>价格必须大于 0；库存为 1–99 的整数，默认 1。多库存商品每成交一件库存减一，库存为 0 时自动转为<code>已售出</code>。</li>
+          <li>订单占用库存时商品转为<code>已锁定</code>，此时其他买家不可下单但可继续会话；订单关闭后库存释放并回到<code>在售</code>。</li>
+          <li>已产生订单的商品，卖家不得修改价格、图片与成色；可修改描述中的补充说明。</li>
+          <li>卖家主动下架后，商品从所有列表移除，详情页对已有会话仍可打开但标注"已下架"。</li>
+        </ul>
+
+        <h4>字段</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>字段</th><th>必填</th><th>规则</th></tr></thead>
+            <tbody>
+              <tr><td>标题</td><td>是</td><td>4–40 字，禁止出现联系方式、外链</td></tr>
+              <tr><td>分类</td><td>是</td><td>教材书籍 / 考研资料 / 数码电子 / 生活用品 / 代步工具 / 其他</td></tr>
+              <tr><td>成色</td><td>是</td><td>全新 / 几乎全新 / 轻微使用痕迹 / 明显使用痕迹</td></tr>
+              <tr><td>售价</td><td>是</td><td>0.01–99999 元，保留两位小数</td></tr>
+              <tr><td>原价</td><td>否</td><td>用于展示折扣，需大于售价</td></tr>
+              <tr><td>库存</td><td>是</td><td>1–99 的整数，默认 1</td></tr>
+              <tr><td>校区</td><td>是</td><td>默认取认证学校下的校区</td></tr>
+              <tr><td>交付方式</td><td>是</td><td>当面交易 / 快递 / 两者均可；选快递需填写运费</td></tr>
+              <tr><td>图片</td><td>是</td><td>1–9 张，首图为封面；单张 ≤ 10MB</td></tr>
+              <tr><td>描述</td><td>否</td><td>≤ 500 字，可写明瑕疵、购买时间、使用情况</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>结果与状态变化</h4>
+        <p>发布成功后商品出现在"我的商品"与对应分类列表中，状态为<code>在售</code>；卖家可在商品卡片上执行编辑、下架、重新上架。商品详情页同步展示卖家认证标识、历史成交数与信用分。</p>
+
+        <h4>异常</h4>
+        <ul>
+          <li>图片上传失败：保留已填内容，提示失败图片并允许单张重传。</li>
+          <li>价格明显偏离同类商品：仅提示，不阻断发布（避免误判正常低价）。</li>
+          <li>违规下架：通知卖家下架原因，卖家可申诉一次，申诉期间商品不展示。</li>
+        </ul>
+
+        <!-- FR-03 -->
+        <h3>4.3 浏览、搜索与筛选 <span class="chip req">FR-03</span> <span class="chip p0">P0</span></h3>
+        <h4>目的</h4>
+        <p>让新生在几十秒内判断某件二手商品是否值得联系，而不是在杂乱信息里反复确认。</p>
+
+        <h4>处理规则</h4>
+        <ul>
+          <li>商品列表默认按"最新发布"排序，支持切换"价格从低到高/从高到低"。</li>
+          <li>筛选维度：分类、校区、成色、价格区间、交付方式、是否仅看已认证卖家。</li>
+          <li>搜索结果只包含<code>在售</code>商品；<code>已锁定</code>商品可被直接链接访问，但下单按钮置灰并提示"交易中"。</li>
+          <li>详情页必须展示：图片、标题、价格、成色、库存、交付方式、卖家认证与信用、商品描述、发起会话与立即购买入口。</li>
+          <li>已登录用户的校区默认作为筛选默认值，可手动切换为"全部校区"。</li>
+        </ul>
+
+        <h4>结果与状态变化</h4>
+        <p>浏览不改变任何对象状态。从详情页发起会话时创建或复用会话；点击立即购买时校验商品状态与库存，通过后进入订单确认页。</p>
+
+        <h4>异常</h4>
+        <ul>
+          <li>无结果：展示空态，提供"清除筛选"与"发布求购"（P1）入口。</li>
+          <li>商品在浏览期间被售出：详情页提示"已售出"，隐藏购买入口，保留会话。</li>
+          <li>商品被下架或删除：展示"商品已不可用"，并提供返回同类商品的入口。</li>
+        </ul>
+
+        <!-- FR-04 -->
+        <h3>4.4 售前咨询会话 <span class="chip req">FR-04</span> <span class="chip p0">P0</span></h3>
+        <h4>目的</h4>
+        <p>让买家在成交前问清成色、瑕疵、配件与交付时间，并把这段沟通留在与商品绑定的会话里，既降低误购，也为售后留下证据。</p>
+
+        <h4>触发</h4>
+        <p>买家在商品详情页点击"聊一聊"，或卖家在订单/售后单内发起沟通。</p>
+
+        <h4>处理规则</h4>
+        <ul>
+          <li>Cycling 不提供议价能力：商品以卖家设定的标价成交，会话内没有出价、还价或改价入口。</li>
+          <li>会话创建时自动附带商品卡片，展示商品快照；商品改价后卡片同步最新价格。</li>
+          <li>会话用于确认成色、瑕疵、配件清单、交付时间与地点等交易细节，消息按时间顺序留存。</li>
+          <li>会话内禁止发送站外支付链接、收款码、手机号；命中后消息不投递，并向发送方提示"请使用平台担保交易"。</li>
+          <li>卖家在会话中承诺的赠品、瑕疵说明、交付方式，在售后中可作为证据被客服调取。</li>
+          <li>已售出或已下架的商品仍可打开历史会话，但不再展示购买入口。</li>
+        </ul>
+
+        <h4>结果与状态变化</h4>
+        <p>发送消息只更新会话，不改变商品与订单状态。买家确认商品信息后，回到商品详情页按标价下单，订单进入<code>待付款</code>；买家支付后订单转<code>待交付</code>。</p>
+
+        <div class="demo">
+          <div class="demo-head">
+            <div class="t"><span>DEMO</span>售前咨询与站外交易拦截 · FR-04</div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-row">
+              <span class="st">商品：高等数学（第七版）上册 · ¥28</span>
+              <span class="muted">卖家已认证 · 不支持议价</span>
+            </div>
+            <div class="demo-row">
+              <button class="btn" data-msg="normal">发送：周末图书馆门口面交可以吗？</button>
+              <button class="btn" data-msg="outside">发送：加我微信转账更便宜</button>
+            </div>
+            <div class="demo-log" id="chat-log">选择一条消息，观察平台是否投递。</div>
+            <div class="demo-note">演示规则：正常咨询即时送达；引导站外支付的消息不投递，并提示使用平台担保交易。</div>
+          </div>
+        </div>
+
+        <h4>异常</h4>
+        <ul>
+          <li>卖家引导站外支付：消息被拦截并警告，重复触发按第 5.6 节处置。</li>
+          <li>买家咨询的商品已被他人买走：会话保留，提示"商品已售出"，并引导查看同类商品。</li>
+          <li>会话对象被冻结：会话只读，买家可改从订单售后入口继续处理未结订单。</li>
+        </ul>
+
+        <!-- FR-05 -->
+        <h3>4.5 下单与担保支付 <span class="chip req">FR-05</span> <span class="chip p0">P0</span></h3>
+        <h4>目的</h4>
+        <p>让买家先付款、卖家后交付，但货款在确认收货前不进入卖家账户，从机制上消除"付款后收不到货"的风险。</p>
+
+        <h4>触发</h4>
+        <p>买家在商品详情页点击"立即购买"，确认订单信息后提交订单。</p>
+
+        <h4>处理规则</h4>
+        <ul>
+          <li>下单时生成商品快照（标题、图片、成色、单价、数量），后续商品信息变更不影响已生成订单。</li>
+          <li>订单确认页展示：商品快照、数量、商品金额、运费、优惠（如有）、实付金额、交付方式、预计交付时间。</li>
+          <li>金额计算遵循第 5 章的"订单金额规则"，服务费在结算环节扣除，不向买家额外收取。</li>
+          <li>买家提交订单后订单为<code>待付款</code>，库存锁定 <span class="tbd">[TBD] 30 分钟</span>；超时未支付自动关闭，库存释放。</li>
+          <li>支付成功即进入<code>待交付</code>，货款由平台托管；支付失败保留订单，允许在有效期内重试，不重复扣款。</li>
+          <li>待付款阶段买家可主动取消；已支付但卖家尚未交付时，买家可申请退款，卖家同意后原路退回。</li>
+        </ul>
+
+        <h4>字段</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>字段</th><th>来源</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>订单号</td><td>系统生成</td><td>全局唯一，展示与查询均使用该号</td></tr>
+              <tr><td>数量</td><td>买家填写</td><td>1 至商品库存</td></tr>
+              <tr><td>交付方式</td><td>商品设置</td><td>面交时填写约定地点；快递时展示运费</td></tr>
+              <tr><td>约定信息</td><td>买家填写</td><td>面交时间地点或收件信息，仅对交易双方与客服可见</td></tr>
+              <tr><td>实付金额</td><td>系统计算</td><td>商品金额 + 运费 − 优惠</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>结果与状态变化</h4>
+        <p>支付成功后，商品转为<code>已锁定</code>，双方在"我的订单"中看到<code>待交付</code>订单，卖家收到"你有新订单待交付"通知。资金记录为"托管中"，卖家余额不增加。</p>
+
+        <h4>异常</h4>
+        <ul>
+          <li>支付时商品已被他人买走：提示"商品已售出"，订单关闭，已扣款项原路退回。</li>
+          <li>支付渠道超时但实际扣款：以渠道回调为准，回调成功则订单转<code>待交付</code>，避免重复支付。</li>
+          <li>买家在待付款阶段修改数量超过库存：阻断并提示剩余库存。</li>
+        </ul>
+
+        <!-- FR-06 -->
+        <h3>4.6 交付与确认收货 <span class="chip req">FR-06</span> <span class="chip p0">P0</span></h3>
+        <h4>目的</h4>
+        <p>用双方可确认的动作记录"货已交接"，并给买家一个明确的收获与验货窗口。</p>
+
+        <h4>处理规则</h4>
+        <ul>
+          <li><strong>当面交易</strong>：卖家在订单内点击"已当面交付"，买家在订单内点击"确认收货"。双方均确认后订单完成。</li>
+          <li><strong>快递</strong>：卖家填写物流公司与运单号后订单进入<code>待收货</code>；买家可查看物流信息，签收后确认收货。</li>
+          <li>卖家点击"已交付"后，买家获得 <span class="tbd">[TBD] 7 天</span> 的确认窗口；期满未操作且无售后申请，系统自动确认收货。</li>
+          <li>买家在<code>待收货</code>期间可发起售后，订单转<code>售后中</code>，自动确认计时暂停。</li>
+          <li>确认收货后订单为<code>已完成</code>，托管货款在 <span class="tbd">[TBD] T+1</span> 结算至卖家账户，平台按 <span class="tbd">[TBD] 服务费率</span> 扣除服务费。</li>
+          <li>卖家在支付后 <span class="tbd">[TBD] 48 小时</span> 内未标记交付，买家可无责取消并获得全额退款。</li>
+        </ul>
+
+        <h4>结果与状态变化</h4>
+        <p>订单完成后，商品库存扣减并转为<code>已售出</code>（或多库存时继续<code>在售</code>），双方获得评价入口，卖家成交数加一，买卖双方信用记录更新。</p>
+
+        <div class="demo">
+          <div class="demo-head">
+            <div class="t"><span>DEMO</span>订单状态与可执行操作 · FR-05 / FR-06</div>
+          </div>
+          <div class="demo-body">
+            <div class="steps" id="order-steps">
+              <span class="s cur" data-i="0">待付款</span>
+              <span class="s" data-i="1">待交付</span>
+              <span class="s" data-i="2">待收货</span>
+              <span class="s" data-i="3">已完成</span>
+            </div>
+            <div class="demo-log" id="order-log">当前：待付款。买家需在 30 分钟内完成担保支付，超时订单关闭并释放库存。</div>
+            <div class="demo-row">
+              <button class="btn primary" id="order-next">模拟推进到下一状态</button>
+              <button class="btn" id="order-reset">重置</button>
+            </div>
+            <div class="demo-note">演示规则：货款在"已完成"前始终为托管状态；任一阶段进入售后，自动确认与结算计时暂停。</div>
+          </div>
+        </div>
+
+        <h4>异常</h4>
+        <ul>
+          <li>买家声称未收到货但卖家已标记交付：进入售后协商，由双方举证；快递场景以物流签收记录为重要依据。</li>
+          <li>面交时买家到场但商品与描述严重不符：买家可拒绝确认并当场发起售后，卖家不得强制完成订单。</li>
+          <li>物流显示签收但买家否认：买家可在确认窗口内申请售后，平台按证据判定。</li>
+          <li>卖家填写虚假单号：买家可申请售后，核实后计入卖家违规。</li>
+        </ul>
+
+        <!-- FR-07 -->
+        <h3>4.7 售后服务与平台仲裁 <span class="chip req">FR-07</span> <span class="chip p0">P0</span></h3>
+        <h4>目的</h4>
+        <p>二手商品天然存在成色争议。售后模块的目标不是"保证不出问题"，而是让每一笔争议都有明确的处理路径、时限与结论。</p>
+
+        <h4>触发</h4>
+        <p>买家在<code>待收货</code>阶段，或订单<code>已完成</code>后 <span class="tbd">[TBD] 7 天</span> 内，可在订单详情发起售后。每笔订单同时只能有一个进行中的售后单。</p>
+
+        <h4>处理规则</h4>
+        <p><strong>第一步：买家提交诉求。</strong>选择问题类型（未收到货 / 与描述不符 / 商品破损或无法使用 / 其他），填写说明并上传证据（聊天记录截图、商品实拍、物流记录）。</p>
+        <p><strong>第二步：卖家响应。</strong>卖家在 <span class="tbd">[TBD] 48 小时</span> 内可选择：</p>
+        <ul>
+          <li><strong>同意退款</strong>：全额退款，订单关闭；已发货的按"退货退款"处理。</li>
+          <li><strong>提出方案</strong>：如部分退款、补发配件、换货，买家可接受或继续协商。</li>
+          <li><strong>拒绝</strong>：必须填写理由，售后进入<code>协商中</code>，双方可在售后单内继续沟通。</li>
+        </ul>
+        <p><strong>第三步：平台介入。</strong>卖家超时未响应，或协商 <span class="tbd">[TBD] 72 小时</span> 未达成一致，买家可申请平台介入。客服在 <span class="tbd">[TBD] 48 小时</span> 内完成裁决，双方各有一次补充举证机会。</p>
+        <p><strong>裁决结论</strong>只有三种，且必须明确金额：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>结论</th><th>适用情形</th><th>资金动作</th></tr></thead>
+            <tbody>
+              <tr><td>全额退款</td><td>未收到货、商品严重不符或无法使用且卖家无法举证</td><td>托管金额全额原路退回买家</td></tr>
+              <tr><td>部分退款</td><td>商品存在瑕疵但可继续使用，双方责任共担</td><td>按裁决金额退买家，剩余结算给卖家</td></tr>
+              <tr><td>驳回诉求</td><td>证据表明商品与描述一致且已完成交付</td><td>托管金额正常结算给卖家</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>裁决为终局结论，同一订单的同一诉求不可再次发起；买家有新证据的，可在 <span class="tbd">[TBD] 3 天</span> 内通过客服申诉通道提交一次复核。</p>
+
+        <h4>退货退款流程</h4>
+        <p>卖家同意退货或平台裁决退货后，系统展示卖家退货地址；买家在 <span class="tbd">[TBD] 7 天</span> 内寄回并填写运单号；卖家签收后 <span class="tbd">[TBD] 48 小时</span> 内确认，超时系统自动确认并退款。退回运费承担方按责任判定：卖家责任由卖家承担，买家无理由退货由买家承担。</p>
+
+        <div class="demo">
+          <div class="demo-head">
+            <div class="t"><span>DEMO</span>售后处理路径 · FR-07</div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-row">
+              <button class="btn" data-as="desc">商品与描述不符</button>
+              <button class="btn" data-as="broken">商品破损</button>
+              <button class="btn" data-as="lost">未收到货</button>
+            </div>
+            <div class="demo-log" id="as-log">选择一种售后问题，查看对应的处理路径与时限。</div>
+          </div>
+        </div>
+
+        <h4>异常</h4>
+        <ul>
+          <li>买家滥用售后（如已确认收货后反复以同一理由申请）：核实后驳回并限制售后权限。</li>
+          <li>卖家拒不响应且失联：平台直接介入，按证据裁决，必要时冻结卖家账户余额。</li>
+          <li>退货商品与寄出时不符：卖家可拒收并举证，由平台复核后重新裁决。</li>
+          <li>订单已结算后才发现问题：若在售后窗口内，平台可从卖家余额或保证金中扣回退款。</li>
+        </ul>
+
+        <!-- FR-08 -->
+        <h3>4.8 评价与信用 <span class="chip req">FR-08</span> <span class="chip p0">P0</span></h3>
+        <h4>目的</h4>
+        <p>让"这个卖家靠不靠谱"在打开商品页的第一眼就能被判断，降低新生的决策成本。</p>
+
+        <h4>处理规则</h4>
+        <ul>
+          <li>订单<code>已完成</code>后，买卖双方可在 <span class="tbd">[TBD] 15 天</span> 内互评，评价内容在双方均评价或评价期结束后公开。</li>
+          <li>评价包含 1–5 星评分、预设标签（描述相符、沟通顺畅、交付及时等）与文字（≤ 200 字）。</li>
+          <li>评价一经提交不可修改、不可删除；涉及辱骂、泄露隐私的评价可被举报，核实后隐藏。</li>
+          <li>信用展示包含：平均评分、累计成交数、好评率（4–5 星评价占比）、认证状态。信用分计算方式为 <span class="tbd">[TBD]</span>，首版仅展示上述统计值，不展示综合分。</li>
+          <li>未在评价期内评价视为放弃，不默认好评，也不计入好评率分母。</li>
+        </ul>
+
+        <h4>结果与状态变化</h4>
+        <p>评价公开后同步更新商品详情页与个人主页的信用信息。买家对卖家的评价影响卖家后续商品的曝光权重（P1），首版仅做展示。</p>
+
+        <h4>异常</h4>
+        <ul>
+          <li>一方以差评要挟对方退款：可举报，核实后删除评价并记录违规。</li>
+          <li>订单发生退款：全额退款订单不开放评价；部分退款订单仍可评价，但需标注"已售后"。</li>
+        </ul>
+      </section>
+
+      <!-- ============ 5. SHARED RULES ============ -->
+      <section id="rules">
+        <h2><span class="num">05</span>共享规则</h2>
+        <p>以下规则被多个功能模块引用，全站只在此处定义一次。功能章节中出现相关描述时，以本章为准。</p>
+
+        <h3>5.1 角色权限矩阵</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>操作</th><th>未认证用户</th><th>已认证买家</th><th>已认证卖家</th><th>平台客服</th></tr></thead>
+            <tbody>
+              <tr><td>浏览、搜索商品</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><td>发起会话</td><td>✓（仅咨询）</td><td>✓</td><td>✓</td><td>只读</td></tr>
+              <tr><td>上架商品</td><td>✗</td><td>✓</td><td>✓</td><td>✗</td></tr>
+              <tr><td>下单支付</td><td>✗</td><td>✓</td><td>✓</td><td>✗</td></tr>
+              <tr><td>标记交付 / 确认收货</td><td>✗</td><td>✓（确认）</td><td>✓（交付）</td><td>✗</td></tr>
+              <tr><td>发起售后</td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr>
+              <tr><td>售后裁决</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+              <tr><td>查看交易双方联系方式</td><td>✗</td><td>订单内可见（脱敏）</td><td>订单内可见（脱敏）</td><td>✓（工单需要）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">"平台财务"不参与任何前台操作，仅在后台执行结算与退款指令。</p>
+
+        <h3>5.2 订单金额与结算规则</h3>
+        <ul>
+          <li><strong>实付金额</strong> = 商品单价 × 数量 + 运费 − 优惠金额。金额以分为单位计算，展示保留两位小数，不进行四舍五入以外的特殊取整。</li>
+          <li><strong>成交价</strong>：订单金额以商品标价为准，平台不提供议价、改价或优惠谈判；卖家调整标价只影响调整后生成的新订单，不追溯已生成订单。</li>
+          <li><strong>托管</strong>：买家支付成功至确认收货期间，货款处于托管状态，卖家"可提现余额"不增加。</li>
+          <li><strong>服务费</strong>：按订单商品金额（不含运费）的 <span class="tbd">[TBD] 比例</span> 在结算时扣除，由卖家承担，买家实付金额不受影响。</li>
+          <li><strong>结算</strong>：确认收货后 <span class="tbd">[TBD] T+1</span> 将实付金额扣除服务费后的净额结算至卖家账户。</li>
+          <li><strong>退款上限</strong>：任何单笔退款金额不得超过该订单实付金额；部分退款后订单剩余金额仍按原结算规则处理。</li>
+          <li><strong>退款路径</strong>：默认原路退回至买家支付账户；原路退回失败的，转至平台客服人工处理，不得改为站内余额而不告知用户。</li>
+        </ul>
+
+        <h3>5.3 超时与自动动作</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>场景</th><th>时限</th><th>自动结果</th><th>用户可否提前操作</th></tr></thead>
+            <tbody>
+              <tr><td>待付款订单</td><td><span class="tbd">[TBD] 30 分钟</span></td><td>订单关闭，库存释放，商品回到在售</td><td>可主动取消</td></tr>
+              <tr><td>已支付、卖家未交付</td><td><span class="tbd">[TBD] 48 小时</span></td><td>提醒买家可无责取消并全额退款</td><td>买家可取消，不强制关闭</td></tr>
+              <tr><td>待收货、买家未确认</td><td><span class="tbd">[TBD] 7 天</span></td><td>自动确认收货并进入结算</td><td>可提前确认或发起售后</td></tr>
+              <tr><td>售后单待卖家响应</td><td><span class="tbd">[TBD] 48 小时</span></td><td>买家可申请平台介入</td><td>可继续协商</td></tr>
+              <tr><td>协商无进展</td><td><span class="tbd">[TBD] 72 小时</span></td><td>开放平台介入入口</td><td>—</td></tr>
+              <tr><td>平台受理售后</td><td><span class="tbd">[TBD] 48 小时</span></td><td>平台必须给出裁决结论</td><td>—</td></tr>
+              <tr><td>评价窗口</td><td><span class="tbd">[TBD] 15 天</span></td><td>关闭评价入口，视为放弃</td><td>可提前评价</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout rule">
+          <span class="co-title">自动动作的前置条件</span>
+          任何自动关闭、自动确认或自动结算，都必须在订单存在进行中的售后、投诉或风控冻结时暂停，待异常解除后重新计时。
+        </div>
+
+        <h3>5.4 通知规则</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>事件</th><th>接收人</th><th>内容要点</th><th>渠道</th></tr></thead>
+            <tbody>
+              <tr><td>买家已付款</td><td>卖家</td><td>交付截止时间、交付方式</td><td>站内信 + 短信（P1）</td></tr>
+              <tr><td>卖家已交付</td><td>买家</td><td>确认收货入口、自动确认时间</td><td>站内信</td></tr>
+              <tr><td>即将自动确认收货</td><td>买家</td><td>剩余 24 小时提醒</td><td>站内信</td></tr>
+              <tr><td>售后提交 / 卖家响应 / 平台裁决</td><td>对应一方或双方</td><td>处理时限、下一步动作</td><td>站内信</td></tr>
+              <tr><td>结算到账</td><td>卖家</td><td>结算金额与服务费明细</td><td>站内信</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">通知的具体文案不在此定义；渠道默认站内信，短信或公众号消息在 P1 接入。</p>
+
+        <h3>5.5 数据可见性</h3>
+        <ul>
+          <li>商品页仅展示卖家昵称、认证学校、信用信息，不展示真实姓名、手机号、宿舍地址。</li>
+          <li>订单内为完成交付所需的手机号、地址等信息，仅交易双方可见；对非交易方与游客一律脱敏。</li>
+          <li>聊天记录仅会话双方可读；平台客服仅在处理售后或举报时可调取，且调取行为记录审计日志。</li>
+          <li>用户注销账号时，进行中的订单与售后必须完成后才能注销；已完成订单的会话记录按 <span class="tbd">[TBD] 保存期限</span> 留存后匿名化。</li>
+        </ul>
+
+        <h3>5.6 违规与处置</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>违规行为</th><th>首次处置</th><th>再次处置</th></tr></thead>
+            <tbody>
+              <tr><td>引导站外支付或交易</td><td>消息拦截 + 警告</td><td>限制会话 7 天；第三次冻结交易权限</td></tr>
+              <tr><td>商品描述严重失实</td><td>下架商品 + 要求整改</td><td>限制上架 7 天，计入信用记录</td></tr>
+              <tr><td>虚假发货、拒不交付</td><td>强制退款 + 警告</td><td>冻结账号余额，人工复核</td></tr>
+              <tr><td>恶意骚扰、辱骂</td><td>警告并隐藏相关内容</td><td>限制会话，情节严重冻结账号</td></tr>
+              <tr><td>冒用学生身份</td><td>取消认证 + 冻结交易</td><td>永久封禁</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">所有处置必须向被处置方展示具体原因与申诉入口；申诉由不同于原处置人的客服复核。</p>
+      </section>
+
+      <!-- ============ 6. EXCEPTIONS ============ -->
+      <section id="exceptions">
+        <h2><span class="num">06</span>异常与边界</h2>
+        <p>本章列出横跨多个模块、必须统一处理的情况，避免各页面各自定义一套兜底逻辑。</p>
+
+        <h3>6.1 并发与库存</h3>
+        <ul>
+          <li>同一件库存为 1 的商品，两个买家同时点击购买时，以先支付成功者为准；另一方进入订单确认页时收到"商品已被购买"的提示并关闭订单。</li>
+          <li>买家提交订单但未支付期间，库存显示为"已被锁定"，其他买家不可下单但可发起会话。</li>
+          <li>卖家在商品被锁定期间不得下架商品；如需停止交易，应先与买家沟通并由买家取消订单。</li>
+        </ul>
+
+        <h3>6.2 支付与退款</h3>
+        <ul>
+          <li>支付结果以支付渠道回调为唯一权威来源，前端展示的"支付成功"仅为过渡态。</li>
+          <li>重复回调不得产生重复入账；同一订单的托管记录只能有一条有效资金流水。</li>
+          <li>退款失败时订单保持"退款处理中"，不得直接标记为已退款；客服需在 <span class="tbd">[TBD] 2 个工作日</span> 内处理并告知用户。</li>
+          <li>订单已结算给卖家后发生退款，优先从卖家可提现余额扣回；余额不足时冻结后续结算，直至补足。</li>
+        </ul>
+
+        <h3>6.3 账号与认证</h3>
+        <ul>
+          <li>认证被驳回不影响浏览与会话，但上架、下单入口统一展示"完成认证后可用"。</li>
+          <li>账号被冻结时，进行中的订单与售后继续按原流程处理，冻结仅阻止新的交易行为。</li>
+          <li>用户换绑校园邮箱需重新验证，验证期间不中断已有订单。</li>
+        </ul>
+
+        <h3>6.4 内容与空态</h3>
+        <ul>
+          <li>无商品、无订单、无会话时，分别展示对应空态与下一步引导，不展示空白页面。</li>
+          <li>图片加载失败展示占位图，不阻断浏览与下单。</li>
+          <li>商品详情页的商品已删除、已下架、已售出三种情况，使用不同文案与不同可用操作。</li>
+        </ul>
+
+        <h3>6.5 数据一致性</h3>
+        <ul>
+          <li>订单保存商品快照，商品后续改价、改图不影响已生成订单的展示与金额。</li>
+          <li>商品详情页展示的库存、状态必须与下单校验使用同一数据源，避免"显示有货但下单失败"。</li>
+          <li>会话中的商品卡片随商品最新价格更新，但历史报价消息中的金额保持不变。</li>
+        </ul>
+
+        <h3>6.6 平台介入的边界</h3>
+        <p>平台只对<strong>通过站内订单与托管支付的交易</strong>承担售后仲裁责任。买卖双方在线下自行达成的交易、脱离订单的私下转账，平台可提供聊天记录查询，但不承担退款与赔付责任。此边界需在商品详情页与订单页明确提示，避免用户误以为站外交易同样受保护。</p>
+      </section>
+
+      <!-- ============ 7. OPEN QUESTIONS ============ -->
+      <section id="open">
+        <h2><span class="num">07</span>待确认问题</h2>
+        <p>以下问题会实质影响资金、合规或核心流程，需在开发前确认。其余普通细节已在正文中以 <span class="tbd">[TBD]</span> 或 <span class="tbd">[Assumption, TBD]</span> 标注，可按默认值先行推进。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>编号</th><th>问题</th><th>影响</th><th>建议决策方</th></tr></thead>
+            <tbody>
+              <tr><td>Q-01</td><td>平台是否收取服务费？费率与结算周期如何设定？</td><td>影响订单金额展示、卖家收益与结算流程</td><td>业务 / 财务</td></tr>
+              <tr><td>Q-02</td><td>学生认证以校园邮箱为主，还是必须接入学信网/校方接口？</td><td>影响认证通过率、开发成本与合规要求</td><td>业务 / 法务</td></tr>
+              <tr><td>Q-03</td><td>售后举证标准与赔付上限如何定义？平台是否设保证金？</td><td>影响仲裁执行与资金风险</td><td>运营 / 法务</td></tr>
+              <tr><td>Q-04</td><td>首版服务单校区还是多校区？是否需要跨校交易？</td><td>影响筛选、交付方式与物流设计</td><td>业务</td></tr>
+              <tr><td>Q-05</td><td>支付渠道选型与账户体系（是否需要卖家提现、实名钱包）</td><td>影响合规资质与资金链路</td><td>技术 / 财务</td></tr>
+              <tr><td>Q-06</td><td>客服介入的 SLA 与人力配置</td><td>影响售后超时规则的可执行性</td><td>运营</td></tr>
+              <tr><td>Q-07</td><td>敏感类目清单（如代步工具中的电动车、电子产品中的手机）是否限制交易</td><td>影响上架校验与违规处置</td><td>运营 / 法务</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout note">
+          <span class="co-title">文档约定</span>
+          本文档只定义产品行为与业务规则，不涉及技术架构、接口与数据库设计。涉及金额、时限的默认值均为待确认假设，评审通过后统一回填并锁定版本。
+        </div>
+      </section>
+
+
+    </div>
+  </main>
+</div>
+<script>
+  // 简单滚动高亮
+  const links = Array.from(document.querySelectorAll('#nav a'));
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const onScroll = () => {
+    let idx = 0;
+    secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top <= 120) idx = i; });
+    links.forEach((a,i)=>a.classList.toggle('active', i===idx));
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- Demo: 售前咨询 ---------- */
+  const chatLog = document.getElementById('chat-log');
+  const chatMsgs = {
+    normal: '买家："周末图书馆门口面交可以吗？" → <b>已送达</b>，卖家已读。会话记录会保留，可作为交付约定的依据。',
+    outside: '买家："加我微信转账更便宜" → <b>未送达</b>。平台仅支持担保交易，请勿引导站外支付；重复触发将限制会话权限。'
+  };
+  document.querySelectorAll('[data-msg]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      chatLog.innerHTML = chatMsgs[btn.dataset.msg];
+    });
+  });
+
+  /* ---------- Demo: 订单状态 ---------- */
+  const orderLogs = [
+    '当前：<b>待付款</b>。买家需在 30 分钟内完成担保支付，超时订单关闭并释放库存。',
+    '当前：<b>待交付</b>。货款已进入平台托管；卖家需在 48 小时内标记交付，否则买家可无责取消并全额退款。',
+    '当前：<b>待收货</b>。买家验货后确认收货；7 天内未操作且无售后申请将自动确认。',
+    '当前：<b>已完成</b>。托管货款扣除服务费后结算给卖家，双方开放评价入口。'
+  ];
+  let orderStep = 0;
+  const orderStepEls = Array.from(document.querySelectorAll('#order-steps .s'));
+  const orderLog = document.getElementById('order-log');
+  const orderNext = document.getElementById('order-next');
+  const orderReset = document.getElementById('order-reset');
+  const renderOrder = () => {
+    orderStepEls.forEach((el,i)=>{
+      el.classList.toggle('cur', i===orderStep);
+      el.classList.toggle('done', i<orderStep);
+    });
+    orderLog.innerHTML = orderLogs[orderStep];
+    orderNext.disabled = orderStep === orderStepEls.length - 1;
+  };
+  orderNext.addEventListener('click', ()=>{
+    if(orderStep < orderStepEls.length - 1){ orderStep++; renderOrder(); }
+  });
+  orderReset.addEventListener('click', ()=>{ orderStep = 0; renderOrder(); });
+  renderOrder();
+
+  /* ---------- Demo: 售后路径 ---------- */
+  const asLog = document.getElementById('as-log');
+  const asPaths = {
+    desc: '<b>商品与描述不符</b>：买家提交对比图与聊天记录 → 卖家 48 小时内响应 → 同意则退货退款；拒绝则进入协商，72 小时未果可申请平台介入 → 客服依据商品快照与证据裁决全额/部分退款。',
+    broken: '<b>商品破损或无法使用</b>：买家上传开箱与破损照片 → 卖家可选择补发、部分退款或拒绝 → 协商失败后平台介入；若为物流破损，需同时提供物流凭证。',
+    lost: '<b>未收到货</b>：买家先核对物流记录 → 卖家未在 48 小时内交付或物流无进展时，买方可取消并获得全额退款；卖家坚持已交付的，进入平台仲裁，以物流签收记录为主要依据。'
+  };
+  document.querySelectorAll('[data-as]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ asLog.innerHTML = asPaths[btn.dataset.as]; });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 / 注册 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="chat.html">消息</a>
+      <a class="active" href="me.html">我的</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-ink" href="publish.html">＋ 发布</a>
+      <a class="avatar-chip" href="me.html" title="我的账号">林</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-wrap">
+  <section class="auth-art">
+    <img class="logo-img" src="assets/brand/logo-reverse.svg" alt="Cycling · 校园二手交易">
+    <div>
+      <div class="eyebrow" style="color:rgba(245,240,230,.5);">Open to everyone</div>
+      <h2 style="margin-top:18px;">注册一个账号，<br>就能开始交易。</h2>
+      <p class="quote" style="margin-top:18px;">Cycling 对所有人开放。注册后即可发布闲置、下单购买与申请售后，所有交易都在站内完成。</p>
+    </div>
+    <div style="position:relative;z-index:1;display:flex;gap:34px;">
+      <div><div class="serif" style="font-size:30px;">免费</div><div class="small" style="color:rgba(245,240,230,.55);">注册即可发布与下单</div></div>
+      <div><div class="serif" style="font-size:30px;">担保</div><div class="small" style="color:rgba(245,240,230,.55);">站内担保交易流程</div></div>
+    </div>
+    <svg class="wheel-bg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" stroke="currentColor" stroke-width="1"/>
+      <circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width="1"/>
+      <circle cx="50" cy="50" r="6" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M50 2v96M2 50h96M16 16l68 68M84 16L16 84" stroke="currentColor" stroke-width=".8"/>
+    </svg>
+  </section>
+
+  <section class="auth-form-side">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab on" data-auth="register" type="button">注册新账号</button>
+        <button class="auth-tab" data-auth="login" type="button">已有账号登录</button>
+      </div>
+
+      <form class="auth-form" id="form-register" onsubmit="return false;">
+        <div class="field">
+          <label for="reg-nickname">昵称</label>
+          <input class="input" id="reg-nickname" type="text" maxlength="20" placeholder="大家怎么称呼你">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="reg-email">邮箱</label>
+            <input class="input" id="reg-email" type="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="reg-phone">手机号（选填）</label>
+            <input class="input" id="reg-phone" type="tel" placeholder="用于找回账号">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="reg-password">密码</label>
+            <input class="input" id="reg-password" type="password" placeholder="至少 6 位">
+          </div>
+          <div class="field">
+            <label for="reg-campus">常用校区（选填）</label>
+            <input class="input" id="reg-campus" type="text" placeholder="例：竹园校区">
+          </div>
+        </div>
+        <label class="form-note" style="display:flex;gap:8px;align-items:flex-start;">
+          <input type="checkbox" id="reg-agree" checked style="margin-top:3px;">
+          我同意《Cycling 交易规则》与《隐私说明》，并承诺仅交易本人合法拥有的物品。
+        </label>
+        <button class="btn btn-accent btn-block" id="auth-submit" type="button" style="margin-top:16px;">注册并进入市场 →</button>
+        <div class="form-note">注册后即可发布商品与下单购买。</div>
+      </form>
+
+      <form class="auth-form" id="form-login" hidden onsubmit="return false;">
+        <div class="field">
+          <label for="login-email">邮箱</label>
+          <input class="input" id="login-email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="login-password">密码</label>
+          <input class="input" id="login-password" type="password" placeholder="请输入密码">
+        </div>
+        <div style="display:flex;justify-content:flex-end;font-size:12px;margin:4px 0 18px;">
+          <a href="#" style="color:var(--vermilion);" data-toast="找回密码暂未开放，请联系客服">忘记密码？</a>
+        </div>
+        <button class="btn btn-ink btn-block" id="login-submit" type="button">登录</button>
+        <div class="form-note">登录后可直接发布商品、下单与查看订单。</div>
+      </form>
+
+      <div class="auth-switch">只是随便逛逛？<a href="index.html">先不登录，去市场看看 →</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">Cycling<span>校园二手 · 让闲置继续骑下去</span></div>
+    <div class="footer-links">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="auth.html">登录 / 注册</a>
+      <a href="me.html">我的</a>
+    </div>
+    <div class="footer-note">当前支付为模拟支付（演示环境），不产生真实扣款；商品、订单与聊天均为真实数据。</div>
+  </div>
+</footer>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发布闲置 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">逛市场</a>
+      <a class="active" href="publish.html">发布闲置</a>
+      <a href="chat.html">消息<span class="nav-badge">2</span></a>
+      <a href="me.html">我的</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-ink" href="publish.html">＋ 发布</a>
+      <a class="avatar-chip" href="me.html" title="我的账号">林</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="index.html">逛市场</a><span>/</span><span>发布闲置</span></div>
+  <div class="section-head" style="margin-top:18px;">
+    <div>
+      <div class="eyebrow">Sell / 03</div>
+      <h2>把闲置交给下一位同学</h2>
+      <p>标价即成交价，平台不设议价。发布后可在「我的」里随时编辑或下架。</p>
+    </div>
+    <span class="tag tag-moss" id="seller-tag"><span class="dot"></span>登录后即可发布</span>
+  </div>
+
+  <div class="publish-grid">
+    <form class="form-card" id="publish-form" onsubmit="return false;">
+      <div class="form-section">
+        <h3><span class="idx">01</span>商品是什么</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="p-cat">分类</label>
+            <select class="input" id="p-cat">
+              <option value="books" data-glyph="书" data-bg="bg-sage">教材书籍</option>
+              <option value="exams" data-glyph="研" data-bg="bg-clay">考研资料</option>
+              <option value="digital" data-glyph="数" data-bg="bg-stone">数码电子</option>
+              <option value="life" data-glyph="物" data-bg="bg-blush">生活用品</option>
+              <option value="transport" data-glyph="车" data-bg="bg-slate">代步工具</option>
+              <option value="other" data-glyph="杂" data-bg="bg-mustard">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-cond">成色</label>
+            <select class="input" id="p-cond">
+              <option value="new">全新</option>
+              <option value="almost_new">几乎全新</option>
+              <option value="light_use" selected>轻微使用痕迹</option>
+              <option value="heavy_use">明显使用痕迹</option>
+            </select>
+          </div>
+          <div class="field span2">
+            <label for="p-title">标题</label>
+            <input class="input" id="p-title" type="text" maxlength="40" placeholder="例：高等数学（第七版）上册">
+          </div>
+          <div class="field span2">
+            <label for="p-desc">描述</label>
+            <textarea class="input" id="p-desc" maxlength="500" placeholder="写清购买时间、使用情况与瑕疵位置，能减少沟通成本"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3><span class="idx">02</span>价格与库存</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="p-price">售价（元）</label>
+            <input class="input" id="p-price" type="number" min="0.01" step="0.01" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label for="p-orig">原价（选填）</label>
+            <input class="input" id="p-orig" type="number" min="0" step="0.01" placeholder="需大于售价">
+          </div>
+          <div class="field">
+            <label for="p-stock">库存</label>
+            <input class="input" id="p-stock" type="number" min="1" max="99" value="1">
+          </div>
+          <div class="field">
+            <label>平台服务费</label>
+            <input class="input" type="text" value="当前 0%，结算时扣除" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3><span class="idx">03</span>怎么交付</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="p-campus">校区</label>
+            <input class="input" id="p-campus" type="text" placeholder="例：竹园校区">
+          </div>
+          <div class="field">
+            <label for="p-deliv">交付方式</label>
+            <select class="input" id="p-deliv">
+              <option value="meet">当面交易</option>
+              <option value="express">快递</option>
+              <option value="both">两者均可</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-meet">约见地点（当面交易时）</label>
+            <input class="input" id="p-meet" type="text" placeholder="例：图书馆南门 / 三号宿舍楼下">
+          </div>
+          <div class="field" id="ship-field">
+            <label for="p-ship">运费（元，快递时）</label>
+            <input class="input" id="p-ship" type="number" min="0" step="0.01" value="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3><span class="idx">04</span>商品图片与实拍视频</h3>
+        <div class="upload-zone" id="upload-box">
+          <b>＋ 添加图片</b>
+          最多 9 张，首图为封面 · 建议在自然光下拍摄瑕疵位置
+        </div>
+        <input type="file" id="p-files" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <div class="upload-thumbs" id="upload-thumbs"></div>
+        <div class="upload-zone" id="upload-video-box" style="margin-top:14px;">
+          <b>＋ 添加实拍视频（选填）</b>
+          最多 1 条 · MP4 / WebM，30MB 以内
+        </div>
+        <input type="file" id="p-video-file" accept="video/mp4,video/webm" hidden>
+        <div class="upload-thumbs" id="upload-video-thumbs"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:1.5px solid var(--line);padding-top:20px;">
+        <span class="form-note" id="publish-status">填写完成后点击发布。</span>
+        <button class="btn btn-accent" id="publish-submit" type="button" style="margin-left:auto;">发布商品 →</button>
+      </div>
+      <div class="form-note">发布即表示你确认商品信息属实，并同意《Cycling 交易规则》。违规商品会被下架。</div>
+    </form>
+
+    <aside class="preview-sticky">
+      <div class="preview-label"><span>LIVE PREVIEW</span><span>列表卡片预览</span></div>
+      <div class="card preview-card">
+        <div class="thumb bg-sage" id="pv-thumb">
+          <span class="no">NO. NEW</span>
+          <span class="glyph" id="pv-glyph">书</span>
+          <span class="stamp" id="pv-cond">轻微使用痕迹</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title" id="pv-title">高等数学（第七版）上册</div>
+          <div class="card-meta" id="pv-desc" style="font-size:11.5px;color:var(--muted);line-height:1.5;display:block;">大二上学期用的教材，已结课。封面右下角有一点折痕，内页干净，前两章有少量铅笔批注。答案册一起送。</div>
+          <div class="card-price-row">
+            <div><span class="price" id="pv-price">¥28</span><span class="price-old" id="pv-old">¥52</span></div>
+            <span class="tag tag-moss" id="pv-deliv">当面交易</span>
+          </div>
+          <div class="card-seller"><span class="mini-avatar" id="pv-avatar">我</span><span id="pv-seller">登录后显示你的昵称</span></div>
+        </div>
+      </div>
+      <div class="preview-tip">预览会随填写实时更新。标题避免出现联系方式或站外链接，否则会被拦截。</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">Cycling<span>校园二手 · 让闲置继续骑下去</span></div>
+    <div class="footer-links">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="auth.html">登录 / 注册</a>
+      <a href="me.html">我的</a>
+    </div>
+    <div class="footer-note">当前支付为模拟支付（演示环境），不产生真实扣款；商品、订单与聊天均为真实数据。</div>
+  </div>
+</footer>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/publish.js"></script>
+</body>
+</html>

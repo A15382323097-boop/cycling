@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cycling · 品牌标志</title>
+<style>
+  :root{
+    --paper:#F4EFE1; --card:#FBF7EC; --ink:#13251D; --ink-soft:#3E4B43;
+    --muted:#7C8B80; --line:#D8CFB8; --line-strong:#BDB29C;
+    --green:#14654A; --deep:#0E3A2A; --mint:#CFE3D6; --vermilion:#D9482B;
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --shadow:6px 6px 0 rgba(19,37,29,.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px 96px;}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line);}
+  .top .brand img{height:32px;display:block;}
+  .top .meta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;}
+  .hero{padding:60px 0 6px;}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 18px;}
+  h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,52px);line-height:1.18;letter-spacing:-.01em;margin:0 0 16px;font-weight:700;}
+  h1 em{font-style:normal;color:var(--green);}
+  .lede{max-width:660px;color:var(--ink-soft);font-size:15px;line-height:1.9;margin:0;}
+  .lede b{color:var(--green);font-weight:600;}
+  .label{display:flex;align-items:baseline;gap:14px;margin:62px 0 18px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+  .label::after{content:"";flex:1;height:1px;background:var(--line);}
+  .label b{color:var(--green);font-weight:400;}
+  .panel{position:relative;border:1px solid var(--line-strong);background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:56px 48px;display:flex;align-items:center;justify-content:center;}
+  .panel.grid{background-image:linear-gradient(rgba(19,37,29,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(19,37,29,.05) 1px,transparent 1px);background-size:26px 26px;}
+  .panel img.primary{width:min(100%,460px);display:block;}
+  .panel .tag{position:absolute;left:18px;bottom:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);}
+  .panel.dark{background:var(--deep);border-color:var(--deep);}
+  .panel.dark .tag{color:rgba(244,239,225,.45);}
+  .panel.dark img.reverse{width:min(100%,430px);display:block;}
+  .grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;}
+  .tile-row{display:flex;align-items:flex-end;gap:44px;flex-wrap:wrap;width:100%;justify-content:center;}
+  .size{text-align:center;}
+  .size img{display:block;margin:0 auto 12px;}
+  .size span{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em;}
+  .concept{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 24px;}
+  .card .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--green);}
+  .card h3{font-family:var(--serif);font-size:19px;margin:10px 0 8px;}
+  .card p{margin:0;font-size:13px;line-height:1.78;color:var(--ink-soft);}
+  .mock-row{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:stretch;}
+  .browser{background:var(--card);border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);align-self:center;}
+  .browser .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper);}
+  .browser .bar i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);display:block;}
+  .browser .tab{display:flex;align-items:center;gap:8px;margin:0 12px 12px;width:max-content;padding:8px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;font-size:12px;color:var(--ink-soft);background:var(--card);}
+  .browser .tab img{width:15px;height:15px;display:block;}
+  .site-mock{background:var(--card);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;}
+  .site-mock .bar2{display:flex;align-items:center;gap:22px;padding:14px 22px;border-bottom:1px solid var(--line);}
+  .site-mock .bar2 img{height:26px;display:block;}
+  .site-mock nav{display:flex;gap:18px;font-size:12px;font-weight:600;color:var(--ink-soft);}
+  .site-mock .mockbtn{margin-left:auto;background:var(--ink);color:var(--paper);font-size:11px;padding:7px 12px;border-radius:8px;}
+  .site-mock .avatar2{width:26px;height:26px;border-radius:50%;background:var(--vermilion);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:600;}
+  .mock-note{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);padding:9px 22px;background:var(--paper);border-top:1px dashed var(--line);}
+  .tile-card{background:var(--mint);border-radius:12px;border:1px solid var(--mint);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;position:relative;}
+  .tile-card img{width:108px;height:108px;display:block;border-radius:26px;box-shadow:0 10px 24px rgba(14,58,42,.22);}
+  .tile-card span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:rgba(14,58,42,.55);}
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;}
+  .rule{display:flex;gap:12px;font-size:13.2px;line-height:1.7;color:var(--ink-soft);padding:14px 0;border-bottom:1px dashed var(--line);}
+  .rule b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--green);white-space:nowrap;padding-top:4px;min-width:52px;font-weight:400;}
+  .swatches{display:flex;flex-wrap:wrap;gap:16px;}
+  .sw{width:156px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);}
+  .sw .chip{height:76px;}
+  .sw .txt{padding:10px 12px;font-family:var(--mono);font-size:10.5px;line-height:1.6;color:var(--ink-soft);}
+  footer{margin-top:70px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;flex-wrap:wrap;}
+  @media (max-width:780px){
+    .wrap{padding:0 20px 64px;}
+    .panel{padding:36px 22px;}
+    .grid-2,.concept,.mock-row,.rules{grid-template-columns:1fr;}
+    .top .meta{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><img src="logo-primary.svg" alt="Cycling"></div>
+    <div class="meta">Brand Identity / 01</div>
+  </div>
+
+  <section class="hero">
+    <p class="eyebrow">Campus Marketplace · Green Identity</p>
+    <h1>让每一次出发，<br><em>再骑一程</em>。</h1>
+    <p class="lede">标志不另设图形：单词 <b>Cycling</b> 的首字母 <b>C</b> 就是车轮本身——厚实的圆环是轮胎，缺口与收尖是转动的方向，一路带出后面的 “ycling”。<b>学生把车留给下一届</b>，一辆车因此在校园里多骑很多程；绿色既是骑行，也是可持续。</p>
+  </section>
+
+  <div class="label"><b>01</b> 主标志</div>
+  <div class="panel grid">
+    <img class="primary" src="logo-primary.svg" alt="Cycling 主标志">
+    <span class="tag">PRIMARY LOCKUP · #14654A ON #F4EFE1</span>
+  </div>
+
+  <div class="label"><b>02</b> 标志构成</div>
+  <div class="concept">
+    <div class="card">
+      <div class="no">01 / LETTER C</div>
+      <h3>字母即车轮</h3>
+      <p>C 与车轮共用同一条轮廓：外圈是胎，内侧留白是轮圈，不额外添加图形，单词与标志合二为一。</p>
+    </div>
+    <div class="card">
+      <div class="no">02 / DIRECTION</div>
+      <h3>缺口与收尖</h3>
+      <p>开口朝向右下的 “ycling”，上端收成尖角，像车轮向前滚动的一瞬，暗示二手流转与继续前进。</p>
+    </div>
+    <div class="card">
+      <div class="no">03 / GREEN</div>
+      <h3>苔绿与米纸</h3>
+      <p>主色取自林间与校园跑道，深绿 14654A 配米白 F4EFE1；低饱和、耐看，和站点的印刷气质一致。</p>
+    </div>
+  </div>
+
+  <div class="label" id="icons"><b>03</b> 反白与图标</div>
+  <div class="grid-2">
+    <div class="panel dark">
+      <img class="reverse" src="logo-reverse.svg" alt="Cycling 反白标志">
+      <span class="tag">REVERSE · #F4EFE1 ON #0E3A2A</span>
+    </div>
+    <div class="tile-card">
+      <img src="icon-tile.svg" alt="Cycling 应用图标">
+      <span>APP ICON / FAVICON</span>
+    </div>
+  </div>
+
+  <div class="label"><b>04</b> 缩放</div>
+  <div class="panel">
+    <div class="tile-row">
+      <div class="size"><img src="logo-mark.svg" width="128" height="128" alt="标志 128px"><span>128 PX</span></div>
+      <div class="size"><img src="logo-mark.svg" width="64" height="64" alt="标志 64px"><span>64 PX</span></div>
+      <div class="size"><img src="logo-mark.svg" width="32" height="32" alt="标志 32px"><span>32 PX</span></div>
+      <div class="size"><img src="logo-mark.svg" width="24" height="24" alt="标志 24px"><span>24 PX · 最小</span></div>
+    </div>
+    <span class="tag">SYMBOL / SCALE</span>
+  </div>
+
+  <div class="label"><b>05</b> 应用</div>
+  <div class="mock-row">
+    <div class="site-mock">
+      <div class="bar2">
+        <img src="logo-primary.svg" alt="Cycling">
+        <nav><span>逛市场</span><span>发布闲置</span><span>消息</span><span>我的</span></nav>
+        <span class="mockbtn">＋ 发布</span>
+        <span class="avatar2">林</span>
+      </div>
+      <div class="mock-note">SITE HEADER · LOGO HEIGHT 26PX</div>
+    </div>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="tab"><img src="icon-tile.svg" alt="">Cycling · 校园二手交易</div>
+    </div>
+  </div>
+
+  <div class="label"><b>06</b> 品牌色</div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#14654A"></div><div class="txt">CYCLING GREEN<br>#14654A</div></div>
+    <div class="sw"><div class="chip" style="background:#0E3A2A"></div><div class="txt">DEEP GREEN<br>#0E3A2A</div></div>
+    <div class="sw"><div class="chip" style="background:#F4EFE1"></div><div class="txt">PAPER<br>#F4EFE1</div></div>
+    <div class="sw"><div class="chip" style="background:#CFE3D6"></div><div class="txt">MINT<br>#CFE3D6</div></div>
+    <div class="sw"><div class="chip" style="background:#13251D"></div><div class="txt">INK<br>#13251D</div></div>
+  </div>
+
+  <div class="label"><b>07</b> 使用规范</div>
+  <div class="rules">
+    <div class="rule"><b>MIN</b><span>主标志最小宽度 96px；单独图形不小于 24px，更小场景请直接使用绿色图标底。</span></div>
+    <div class="rule"><b>CLEAR</b><span>四周留白至少为图形高度的 1/2，不与边框、文字或图片贴边。</span></div>
+    <div class="rule"><b>COLOR</b><span>浅底用 14654A，深底用反白版或图标底；不叠加渐变、阴影与描边。</span></div>
+    <div class="rule"><b>DON'T</b><span>禁止拉伸、旋转、改字距，或把 C 与其他图形拼合、替换成普通字体。</span></div>
+  </div>
+
+  <footer>
+    <span>Cycling · Campus Second-hand Marketplace</span>
+    <span>Logo Sheet · 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

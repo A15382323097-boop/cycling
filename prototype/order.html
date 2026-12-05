@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>订单详情 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="chat.html">消息<span class="nav-badge">2</span></a>
+      <a class="active" href="me.html">我的</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-ink" href="publish.html">＋ 发布</a>
+      <a class="avatar-chip" href="me.html" title="我的账号">林</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="me.html">我的</a><span>/</span><a href="me.html">我的订单</a><span>/</span><span>订单详情</span></div>
+
+  <div class="order-hero">
+    <div>
+      <div class="eyebrow" id="order-no">Order</div>
+      <h1 class="status-word" id="order-status">加载中…</h1>
+      <p class="sub" id="order-sub"></p>
+    </div>
+    <div class="actions" id="order-actions"></div>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+
+  <div class="order-grid">
+    <div>
+      <div class="panel" id="after-receipt" hidden>
+        <div class="panel-head"><b>交易已完成</b><span class="tag tag-moss">等待结算</span></div>
+        <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <span class="muted small" style="flex:1;">货款已进入待结算，平台会按结算流程打给卖家。</span>
+          <a class="btn btn-sm btn-plain" href="index.html">再逛逛</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>订单信息</b><span class="muted small" id="order-created"></span></div>
+        <div class="panel-body" id="order-info"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>商品</b><a class="muted small" id="order-item-link" href="#">查看商品页 →</a></div>
+        <div class="panel-body">
+          <div class="line-item" id="order-line"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>交付信息</b><span class="tag tag-moss" id="order-deliv-tag"></span></div>
+        <div class="panel-body" id="order-deliv"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>交易动态</b></div>
+        <div class="panel-body">
+          <ul class="timeline" id="order-timeline"></ul>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <div class="panel-head"><b>金额</b></div>
+        <div class="panel-body" id="order-amount"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><b>售后保障</b></div>
+        <div class="panel-body">
+          <ul class="policy-list">
+            <li>确认收货后 7 天内可发起售后。</li>
+            <li>先与卖家协商，48 小时未响应可申请平台介入。</li>
+            <li>平台依据商品快照、聊天记录与双方举证给出裁决。</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">Cycling<span>校园二手 · 让闲置继续骑下去</span></div>
+    <div class="footer-links">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="auth.html">登录 / 注册</a>
+      <a href="me.html">我的</a>
+    </div>
+    <div class="footer-note">当前支付为模拟支付（演示环境），不产生真实扣款；订单与金额均为真实数据。</div>
+  </div>
+</footer>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/order.js"></script>
+</body>
+</html>

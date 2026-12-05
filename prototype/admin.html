@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">逛市场</a>
+      <a class="active" href="admin.html">管理后台</a>
+    </nav>
+    <div class="header-actions">
+      <a class="avatar-chip" href="me.html" title="我的账号">管</a>
+    </div>
+  </div>
+</header>
+
+<main class="container admin-main">
+  <div class="section-head" style="margin-top:18px;">
+    <div>
+      <div class="eyebrow">Admin</div>
+      <h2>管理后台</h2>
+      <p id="admin-who">加载中…</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="cases" type="button">待仲裁售后</button>
+    <button class="tab" data-tab="ledger" type="button">结算 / 退款</button>
+    <button class="tab" data-tab="products" type="button">商品</button>
+    <button class="tab" data-tab="orders" type="button">订单</button>
+    <button class="tab" data-tab="users" type="button">用户</button>
+    <button class="tab" data-tab="audit" type="button">操作日志</button>
+  </div>
+
+  <div class="tab-panel on" id="panel-cases"><div id="cases-list"></div></div>
+  <div class="tab-panel" id="panel-ledger"><div id="ledger-list"></div></div>
+  <div class="tab-panel" id="panel-products"><div id="products-list"></div></div>
+  <div class="tab-panel" id="panel-orders"><div id="orders-list"></div></div>
+  <div class="tab-panel" id="panel-users"><div id="users-list"></div></div>
+  <div class="tab-panel" id="panel-audit"><div id="audit-list"></div></div>
+</main>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

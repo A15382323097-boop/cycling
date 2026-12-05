@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>售后申请 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="chat.html">消息<span class="nav-badge">2</span></a>
+      <a class="active" href="me.html">我的</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-ink" href="publish.html">＋ 发布</a>
+      <a class="avatar-chip" href="me.html" title="我的账号">林</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="me.html">我的</a><span>/</span><a href="me.html">我的售后</a><span>/</span><span>售后</span></div>
+
+  <div class="case-head">
+    <div>
+      <div class="eyebrow" id="as-no">After-sales</div>
+      <h1 id="as-title">售后申请</h1>
+      <p class="muted" id="as-sub"></p>
+    </div>
+    <span class="tag tag-red" id="as-status">—</span>
+  </div>
+
+  <div class="order-grid">
+    <div>
+      <div class="panel" id="as-form-panel">
+        <div class="panel-head"><b>你想解决什么问题</b><span class="muted small">选择一项</span></div>
+        <div class="panel-body">
+          <div class="reasons" id="as-reasons">
+            <button class="reason on" type="button" data-reason="商品与描述不符">商品与描述不符</button>
+            <button class="reason" type="button" data-reason="商品破损或无法使用">商品破损或无法使用</button>
+            <button class="reason" type="button" data-reason="未收到货">未收到货</button>
+            <button class="reason" type="button" data-reason="其他">其他</button>
+          </div>
+
+          <div class="field" style="margin-top:18px;">
+            <label for="as-desc">问题说明</label>
+            <textarea class="input" id="as-desc" placeholder="请说明问题与期望的处理方式"></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="as-expect">期望处理方式</label>
+              <select class="input" id="as-expect">
+                <option value="partial_refund">部分退款</option>
+                <option value="full_refund">全额退款</option>
+                <option value="exchange">换货 / 补发</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="as-amount">期望退款金额</label>
+              <input class="input" id="as-amount" type="number" min="0" step="0.01" placeholder="0.00">
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+            <button class="btn btn-accent" id="as-submit" type="button">提交售后申请</button>
+            <a class="btn btn-plain" href="me.html" style="margin-left:auto;">返回</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="as-detail-panel" hidden>
+        <div class="panel-head"><b>售后详情</b><span class="muted small" id="as-created"></span></div>
+        <div class="panel-body" id="as-detail"></div>
+      </div>
+
+      <div class="panel" id="as-evidence-panel" hidden>
+        <div class="panel-head"><b>举证材料</b><span class="muted small">图片</span></div>
+        <div class="panel-body">
+          <div class="evidence-grid" id="as-evidence"></div>
+          <input type="file" id="as-file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="form-note">建议上传：商品实拍、卖家描述截图、聊天记录。材料越完整，裁决越快。</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>处理进度</b><span class="muted small">协商优先</span></div>
+        <div class="panel-body">
+          <ul class="timeline" id="as-timeline"></ul>
+          <div class="preview-tip" id="as-timeline-note" style="margin-top:16px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="case-side">
+      <div class="panel">
+        <div class="panel-head"><b>关联订单</b><a class="muted small" id="as-order-link" href="#">查看 →</a></div>
+        <div class="panel-body" id="as-order"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>退款说明</b></div>
+        <div class="panel-body">
+          <ul class="policy-list" id="as-refund-notes"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>售后规则</b></div>
+        <div class="panel-body">
+          <ul class="policy-list">
+            <li>确认收货后 7 天内可发起售后，每单同时只能有一个进行中的售后单。</li>
+            <li>卖家 48 小时未响应，买家可申请平台介入。</li>
+            <li>平台裁决为终局结论。</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">Cycling<span>校园二手 · 让闲置继续骑下去</span></div>
+    <div class="footer-links">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="auth.html">登录 / 注册</a>
+      <a href="me.html">我的</a>
+    </div>
+    <div class="footer-note">当前支付为模拟支付（演示环境），不产生真实扣款；售后流程与裁决结果均为真实数据。</div>
+  </div>
+</footer>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/aftersales.js"></script>
+</body>
+</html>

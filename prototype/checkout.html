@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>确认订单 · Cycling</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Cycling 首页">
+      <img class="logo-img" src="assets/brand/logo-primary.svg" alt="Cycling · 校园二手交易">
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="chat.html">消息<span class="nav-badge">2</span></a>
+      <a href="me.html">我的</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-ink" href="publish.html">＋ 发布</a>
+      <a class="avatar-chip" href="me.html" title="我的账号">林</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="index.html">逛市场</a><span>/</span><a id="bc-item" href="#">商品</a><span>/</span><span>确认订单</span></div>
+
+  <div class="steps">
+    <span class="step on"><span class="n">1</span>确认订单</span>
+    <span class="step-sep"></span>
+    <span class="step"><span class="n">2</span>担保支付</span>
+    <span class="step-sep"></span>
+    <span class="step"><span class="n">3</span>交付</span>
+    <span class="step-sep"></span>
+    <span class="step"><span class="n">4</span>确认收货</span>
+  </div>
+
+  <div class="checkout-grid">
+    <div>
+      <div class="panel">
+        <div class="panel-head"><b>交付方式</b><span class="tag tag-moss" id="deliv-tag">—</span></div>
+        <div class="panel-body">
+          <div class="deliv-options" id="deliv-options"></div>
+          <div class="field" id="addr-field" style="margin-top:16px;display:none;">
+            <label for="address">收件信息（快递时必填）</label>
+            <textarea class="input" id="address" rows="2" placeholder="收件人、手机号与详细地址"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>商品清单</b><span class="muted small" id="line-count">共 1 件</span></div>
+        <div class="panel-body">
+          <div class="line-item" id="line-item"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><b>订单备注</b><span class="muted small">选填</span></div>
+        <div class="panel-body">
+          <textarea class="input" id="remark" placeholder="给卖家留言，例如：我会提前五分钟到。"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary">
+      <div class="panel">
+        <div class="panel-head"><b>金额明细</b></div>
+        <div class="panel-body">
+          <div class="sum-row"><span>商品金额</span><span data-subtotal>¥0.00</span></div>
+          <div class="sum-row" id="ship-row" style="display:none;"><span>运费</span><span id="ship-amount">¥0.00</span></div>
+          <div class="sum-row"><span>平台服务费</span><span>卖家承担 ¥0.00</span></div>
+          <div class="sum-row total"><span>应付金额</span><span class="amount" data-total>¥0.00</span></div>
+          <button class="btn btn-accent btn-block" id="pay-btn" type="button" style="margin-top:16px;">提交订单并支付 →</button>
+          <div class="secure-line">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:1px;"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>站内担保交易流程：你确认收货后才会结算给卖家，交付前可申请退款。</span>
+          </div>
+        </div>
+      </div>
+      <div class="preview-tip">平台不支持议价，订单金额以商品标价为准。请勿在聊天中引导站外支付。</div>
+    </aside>
+  </div>
+</main>
+
+<div class="modal-mask" id="pay-mask" role="dialog" aria-modal="true" aria-label="确认支付">
+  <div class="modal">
+    <h3>确认支付</h3>
+    <p class="muted" id="pay-note">当前为模拟支付，不会产生真实扣款；支付成功后订单进入待交付。</p>
+    <div class="pay-methods">
+      <div class="pay-method on" data-channel="wechat"><span class="pm pm-wechat">微</span>微信支付</div>
+      <div class="pay-method" data-channel="alipay"><span class="pm pm-alipay">支</span>支付宝</div>
+    </div>
+    <div class="modal-total"><span class="muted small">应付金额</span><b data-total>¥0.00</b></div>
+    <div id="pay-qr" style="display:none;margin:12px 0;font-size:12px;color:var(--muted);word-break:break-all;"></div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-plain" id="pay-cancel" type="button" style="flex:1;">取消</button>
+      <button class="btn btn-accent" id="pay-confirm" type="button" style="flex:1.4;">确认支付</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">Cycling<span>校园二手 · 让闲置继续骑下去</span></div>
+    <div class="footer-links">
+      <a href="index.html">逛市场</a>
+      <a href="publish.html">发布闲置</a>
+      <a href="auth.html">登录 / 注册</a>
+      <a href="me.html">我的</a>
+    </div>
+    <div class="footer-note">当前支付为模拟支付（演示环境），不产生真实扣款；商品与订单均为真实数据。</div>
+  </div>
+</footer>
+
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/pages/checkout.js"></script>
+</body>
+</html>

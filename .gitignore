@@ -1,0 +1,34 @@
+# ---------- 依赖 ----------
+node_modules/
+
+# ---------- 环境变量与密钥 ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# ---------- 运行时数据 ----------
+server/data/*.db
+server/data/*.db-*
+server/data/*.sqlite*
+server/uploads/
+server/logs/
+*.log
+
+# ---------- 构建 / 渲染产物 ----------
+video/.cache/
+video/out/
+video/build/
+dist/
+build/
+
+# ---------- IDE 与临时文件 ----------
+.trae-html-share-packages/
+.screenshots/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
