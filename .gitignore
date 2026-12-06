@@ -21,6 +21,8 @@ server/logs/
 video/.cache/
 video/out/*
 !video/out/cycling-intro-9x16.mp4
+!video/out/cycling-cover-3x4.jpg
+!video/out/cycling-cover-ai.jpg
 video/build/
 dist/
 build/
