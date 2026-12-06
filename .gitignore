@@ -19,7 +19,8 @@ server/logs/
 
 # ---------- 构建 / 渲染产物 ----------
 video/.cache/
-video/out/
+video/out/*
+!video/out/cycling-intro-9x16.mp4
 video/build/
 dist/
 build/
